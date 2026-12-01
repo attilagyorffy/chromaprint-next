@@ -30,6 +30,23 @@ jobs:
       - name: Build benches
         run: cargo bench --workspace --no-run
 
+  lib64:
+    # GNUInstallDirs installs to lib64 on Fedora/RHEL/openSUSE but to lib on
+    # the Ubuntu and macOS runners, so only this job exercises that path (#5).
+    name: Test (Fedora, lib64)
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - name: Install toolchain
+        run: dnf install -y git gcc gcc-c++ cmake make rust cargo
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Test against C
+        run: cargo test -p chromaprint-test-suite
+      - name: Build benches
+        run: cargo bench -p chromaprint-benchmarks --no-run
+
   msrv:
     name: MSRV (1.80)
     runs-on: ubuntu-latest
