@@ -8,6 +8,9 @@ fn main() {
         .define("BUILD_TESTS", "OFF")
         .define("BUILD_TOOLS", "OFF")
         .define("CMAKE_POSITION_INDEPENDENT_CODE", "ON")
+        // GNUInstallDirs picks lib64 on Fedora/RHEL/openSUSE; pin the install
+        // directory so it matches the link search path below.
+        .define("CMAKE_INSTALL_LIBDIR", "lib")
         // Never pick up a system FFmpeg: we only link libchromaprint statically
         // and do not emit link directives for libavutil/libswresample.
         .define("AUDIO_PROCESSOR_LIB", "internal");
